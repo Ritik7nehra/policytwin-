@@ -14,11 +14,19 @@ import type { PayPalAdapter } from './paypal/types';
 export async function buildStore(env: NodeJS.ProcessEnv = process.env): Promise<Store> {
   const url = env.DATABASE_URL?.trim();
   if (!url) return new MemoryStore();
-  const { Pool } = await import('pg');
-  const pool = new Pool({ connectionString: url, ssl: env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : undefined, max: 10, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 30_000 });
+  const pool = await createPgPool(url, env);
   const store = new PgStore(pool);
   await store.init();
   return store;
+}
+
+export async function createPgPool(url: string, env: Partial<NodeJS.ProcessEnv>) {
+  const { Pool } = await import('pg');
+  const pool = new Pool({ connectionString: url, ssl: env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : undefined, max: 10, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 30_000 });
+  // Without a listener, an error on an idle connection (database restart, failover) is an uncaught 'error' event.
+  // The pool discards that connection by itself and opens a new one for the next query.
+  pool.on('error', (e) => log('error', 'idle database connection error', { error: e.message }));
+  return pool;
 }
 
 export function buildAdapter(env: NodeJS.ProcessEnv = process.env): PayPalAdapter {
