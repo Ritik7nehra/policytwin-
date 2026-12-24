@@ -17,7 +17,7 @@ Never commit `.env`. Changing `SESSION_SECRET` signs everyone out.
 
 ## Database setup
 
-1. Create an empty PostgreSQL 16 database.
+1. Create an empty PostgreSQL database (CI tests against version 16).
 2. Set `DATABASE_URL` (and `DATABASE_SSL=true` if the host requires TLS with a non-public CA).
 3. Start the app. On the first request it creates missing tables and indexes and seeds the read-only example.
 
@@ -84,7 +84,9 @@ There are no metrics or alerts. At minimum, point an uptime monitor at `/api/hea
 
 **Database restart.** No action: the pool reconnects on the next query. Confirm with `/api/health`.
 
-**Database lost or expired.** Create a new one, set `DATABASE_URL`, redeploy. The schema and example are recreated;
+**Database lost or expired.** A startup log saying `getaddrinfo ENOTFOUND dpg-…` with the deploy stuck on its health
+check means this. Create a new one and set `DATABASE_URL`; on Render with this Blueprint, rename the database in
+`render.yaml` (both places), push, and sync the Blueprint. The schema and example are recreated;
 policies, runs and decisions are **gone** unless you have a backup. Nothing in this repository takes backups. To keep data:
 
 ```bash

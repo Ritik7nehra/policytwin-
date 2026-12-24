@@ -22,7 +22,7 @@ services:
         value: 22
       - key: DATABASE_URL
         fromDatabase:
-          name: policytwin-db
+          name: policytwin-db-2
           property: connectionString
       # Access control (required)
       - key: DEMO_PASSCODE
@@ -55,5 +55,6 @@ services:
       # Direct-card Sandbox testing is intentionally NOT configured here (it is off by default; see .env.example and the README).
 
 databases:
-  - name: policytwin-db
+  # Free databases expire. To replace one, give it a new name here and in fromDatabase above (see docs/OPERATIONS.md).
+  - name: policytwin-db-2
     plan: free
