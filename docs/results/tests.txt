@@ -1,0 +1,378 @@
+$ npx vitest run --reporter=verbose
+
+ RUN  v5.1.0 .
+
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > defines the seven spec invariants plus the open-dispute invariant 1ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > a clean trace passes everything that applies 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > REFUND_TOTAL_LTE_CAPTURE fails when refunds exceed the capture 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > REFUND_TOTAL_LTE_CAPTURE passes at exactly the captured amount 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > ONE_REFUND_PER_LOGICAL_REQUEST fails when one logical request yields two refunds 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > ONE_REFUND_PER_LOGICAL_REQUEST passes when the retry was replayed (same refund id) 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > REFUND_CURRENCY_MATCHES_CAPTURE and REFUND_PAYEE_MATCHES_ORIGINAL catch mismatches 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > VOIDED_AUTH_NOT_CAPTURED fails only if a capture after the void succeeded 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > DUPLICATE_WEBHOOK_NO_DUPLICATE_OPERATION fails when a duplicate delivery triggered a second operation 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > OLDER_WEBHOOK_NO_STATE_REGRESSION fails when local state moves backwards 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > NO_AUTO_REFUND_WITH_OPEN_DISPUTE fails when a refund was issued during a dispute 0ms
+ ✓ tests/unit/invariants.test.ts > financial invariants (deterministic, trace-only) > every result is tagged critical and carries the scenario id 0ms
+ ↓ tests/integration/paypal-live.test.ts > PayPal Sandbox (live, opt-in) > authenticates with OAuth
+ ↓ tests/integration/paypal-live.test.ts > PayPal Sandbox (live, opt-in) > creates an order with an idempotency key; the same PayPal-Request-Id returns the same order
+ ↓ tests/integration/paypal-live.test.ts > PayPal Sandbox (live, opt-in) > rejects a bogus webhook signature (PayPal verify-webhook-signature answers FAILURE)
+ ↓ tests/integration/paypal-live.test.ts > PayPal Sandbox (live, opt-in) > create → confirm → capture → refund; the same refund Request-Id never refunds twice; a refund beyond the balance is rejected
+ ✓ tests/integration/live-adapter.test.ts > sandbox host guard > accepts the sandbox hosts only 1ms
+ ✓ tests/integration/live-adapter.test.ts > sandbox host guard > refuses production, look-alikes, plain http and garbage 0ms
+ ✓ tests/integration/live-adapter.test.ts > sandbox host guard > the adapter constructor enforces it 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > authenticates with HTTP Basic client credentials and caches the token 2ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > fails loudly when OAuth is rejected 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > create order: sandbox host, PayPal-Request-Id and Prefer headers, intent and amount 1ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > refund: stable PayPal-Request-Id travels to the refund endpoint 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > maps a PayPal error body to a normalized error with the issue code 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > void succeeds on 204 No Content 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > GET calls carry no PayPal-Request-Id 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > refuses to confirm a payment source when no sandbox card is configured (no hard-coded card data) 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > refuses direct-card confirmation unless it is explicitly opted into, even when a card is configured 0ms
+ ✓ tests/integration/live-adapter.test.ts > PayPalSandboxAdapter (fake transport) > with the explicit opt-in the env card is sent on the wire — but never recorded, returned or kept in raw 0ms
+ ✓ tests/integration/live-adapter.test.ts > webhook signature verification (live adapter) > calls verify-webhook-signature with the transmission headers and webhook id 0ms
+ ✓ tests/integration/live-adapter.test.ts > webhook signature verification (live adapter) > rejects when PayPal says FAILURE, and when no webhook id is configured 0ms
+ ✓ tests/unit/sanitize.test.ts > sanitizeFinancialEvidence > removes the card number, expiry, name and security code from a confirm-payment-source request 1ms
+ ✓ tests/unit/sanitize.test.ts > sanitizeFinancialEvidence > removes payer names, e-mail, phone, shipping address and card metadata from a PayPal response — but keeps the evidence 1ms
+ ✓ tests/unit/sanitize.test.ts > sanitizeFinancialEvidence > drops the whole payer and card sub-trees, including fields it has never heard of 0ms
+ ✓ tests/unit/sanitize.test.ts > sanitizeFinancialEvidence > scrubs a Luhn-valid card number and e-mail address hidden inside a free-text string, and bearer tokens 0ms
+ ✓ tests/unit/sanitize.test.ts > sanitizeFinancialEvidence > does not damage ordinary ids, amounts, timestamps or non-Luhn digit runs 0ms
+ ✓ tests/unit/sanitize.test.ts > sanitizeFinancialEvidence > keeps PayPal error names (UNPROCESSABLE_ENTITY) but drops person/card names 0ms
+ ✓ tests/unit/sanitize.test.ts > sanitizeFinancialEvidence > is idempotent, never throws on cycles / odd values, and detects residual sensitive data 0ms
+ ✓ tests/unit/sanitize.test.ts > safe evidence projections keep ONLY method · endpoint · request id · amount · currency · resource id · HTTP status · issue code > request: the confirm call is reduced to method/endpoint/request id (no payment source at all) 0ms
+ ✓ tests/unit/sanitize.test.ts > safe evidence projections keep ONLY method · endpoint · request id · amount · currency · resource id · HTTP status · issue code > request: a create-order call keeps amount and currency 0ms
+ ✓ tests/unit/sanitize.test.ts > safe evidence projections keep ONLY method · endpoint · request id · amount · currency · resource id · HTTP status · issue code > response: success keeps resource id/status/amount; error keeps the normalised issue code only 0ms
+ ✓ tests/unit/sanitize.test.ts > sanitizer is applied at every output boundary > execution rows are re-sanitized right before insertion / API output 0ms
+ ✓ tests/unit/sanitize.test.ts > sanitizer is applied at every output boundary > log lines are sanitized 1ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — order → capture → refund > is clearly labelled as not PayPal 1ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — order → capture → refund > creates, confirms and captures an order 2ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — order → capture → refund > refuses to capture an order that was never approved 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — order → capture → refund > partial then full refund moves the capture through PARTIALLY_REFUNDED → REFUNDED 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — order → capture → refund > rejects a second full refund with CAPTURE_FULLY_REFUNDED 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — order → capture → refund > rejects a refund larger than what remains and a currency mismatch 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — PayPal-Request-Id idempotency > replays the original response for a repeated request id and refunds only once 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — PayPal-Request-Id idempotency > different request ids are different operations: both refunds happen 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — PayPal-Request-Id idempotency > create-order with the same request id returns the same order 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — authorization void > a voided authorization cannot be captured 0ms
+ ✓ tests/integration/simulated-paypal.test.ts > SimulatedPayPal — webhook verification > only accepts the explicit simulation marker 0ms
+ ✓ tests/unit/resilience.test.ts > backoff > grows exponentially, is capped, uses full jitter and is never zero 1ms
+ ✓ tests/unit/resilience.test.ts > resilientFetch > retries a network failure and re-sends the SAME headers (so the same PayPal-Request-Id) 11ms
+ ✓ tests/unit/resilience.test.ts > resilientFetch > retries 429 (honouring Retry-After) and 5xx, but NOT other 4xx 1ms
+ ✓ tests/unit/resilience.test.ts > resilientFetch > gives up after the maximum attempts: returns the last retryable response, or throws DependencyError for network failures 0ms
+ ✓ tests/unit/resilience.test.ts > resilientFetch > times out a hung request (abort) and retries it 23ms
+ ✓ tests/unit/resilience.test.ts > circuit breaker > opens after repeated failures, fails fast, half-opens after the cooldown and closes on success 1ms
+ ✓ tests/unit/resilience.test.ts > circuit breaker > is reported by status (this is what /api/health shows) 0ms
+ ✓ tests/unit/resilience.test.ts > circuit breaker > resilientFetch trips the breaker and then fails fast without calling the network 0ms
+ ✓ tests/unit/resilience.test.ts > withRetry (SDK calls) > retries retryable errors only, with a timeout 17ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > webhook lifecycle: VERIFIED → PROCESSING → PROCESSED > records status, attempt count, timestamps and a finished job 4ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > webhook lifecycle: VERIFIED → PROCESSING → PROCESSED > a duplicate is ignored ONLY because the stored event is PROCESSED (attempts and state unchanged, no second fetch) 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > webhook lifecycle: VERIFIED → PROCESSING → PROCESSED > stores only a sanitized payload (links, payer data and tokens are never persisted) 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > failure → FAILED_RETRYABLE → redelivery > canonical fetch returns 503: event is NOT processed, state unchanged, failure + backoff recorded, job re-queued 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > failure → FAILED_RETRYABLE → redelivery > PayPal redelivers the same event after the outage → it is processed (not swallowed as a duplicate) 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > failure → FAILED_RETRYABLE → redelivery > a thrown network error (timeout / circuit open) is also retryable and never marks the event processed 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > failure → FAILED_RETRYABLE → redelivery > backoff grows with each failed attempt 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > failure → FAILED_RETRYABLE → redelivery > a non-retryable response (HTTP 400) is FAILED_PERMANENT and later redeliveries are not re-applied 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > failure → FAILED_RETRYABLE → redelivery > gives up after 8 attempts 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > concurrent delivery of the same event > a duplicate that arrives while the first is PROCESSING is not swallowed and not double-applied 11ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > concurrent delivery of the same event > a crashed worker (PROCESSING with an expired lease) is taken over by the next delivery 1ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > concurrent delivery of the same event > simultaneous first deliveries race on the primary key: exactly one wins, no duplicate rows 1ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > durable job queue > drains due jobs only; a failed event is retried after its backoff by the worker, then completes 1ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > durable job queue > claiming is exclusive (two workers never get the same job) and a dead worker’s lease expires 0ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > durable job queue > enqueue is idempotent per dedupe key, and failJob reschedules then gives up at max_attempts 1ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > POST /api/webhooks/paypal uses the same lifecycle > canonical fetch failure → 200 FAILED_RETRYABLE (PayPal need not retry; our queue will); redelivery after recovery → PROCESSED 8ms
+ ✓ tests/integration/webhook-lifecycle.test.ts > POST /api/webhooks/paypal uses the same lifecycle > refuses oversized bodies (413) before parsing anything 1ms
+ ✓ tests/integration/pipeline.test.ts > full vertical flow (offline: deterministic agents + simulated PayPal) > Version B is BLOCKED, with the failures the spec predicts 33ms
+ ✓ tests/integration/pipeline.test.ts > full vertical flow (offline: deterministic agents + simulated PayPal) > the repaired Version C passes after a HUMAN approves the repair and everything re-runs 37ms
+ ✓ tests/integration/pipeline.test.ts > full vertical flow (offline: deterministic agents + simulated PayPal) > a repair can only be approved once 31ms
+ ✓ tests/unit/webhooks.test.ts > capture state ordering > ranks states monotonically 1ms
+ ✓ tests/unit/webhooks.test.ts > capture state ordering > extracts the capture id (REFUNDED events point at the capture via the "up" link) 0ms
+ ✓ tests/unit/webhooks.test.ts > webhook processing — recommended flow (canonical_dedupe) > stores an event once and ignores the duplicate delivery 2ms
+ ✓ tests/unit/webhooks.test.ts > webhook processing — recommended flow (canonical_dedupe) > fetches the canonical resource instead of trusting a stale payload 1ms
+ ✓ tests/unit/webhooks.test.ts > webhook processing — recommended flow (canonical_dedupe) > never moves local state backwards 0ms
+ ✓ tests/unit/webhooks.test.ts > webhook processing — recommended flow (canonical_dedupe) > stores events that are not about a capture without touching state 0ms
+ ✓ tests/unit/webhooks.test.ts > webhook processing — recommended flow (canonical_dedupe) > reports a failed canonical fetch and leaves local state alone 0ms
+ ✓ tests/unit/webhooks.test.ts > webhook processing — naive handler (what an unspecified policy yields) > overwrites newer state with an older event: the regression PolicyTwin must catch 0ms
+ ✓ tests/integration/concurrency.test.ts > stage state machine > walks CREATED → TWINS_READY → EVALUATED → COMPLETED and keeps the legacy status in sync 30ms
+ ✓ tests/integration/concurrency.test.ts > stage state machine > refuses illegal transitions with 409 and leaves the run untouched 1ms
+ ✓ tests/integration/concurrency.test.ts > stage state machine > is idempotent: repeating a finished stage returns the stored result and writes nothing new 12ms
+ ✓ tests/integration/concurrency.test.ts > stage state machine > repeated / concurrent execute: only one execution happens, no duplicate rows 22ms
+ ✓ tests/integration/concurrency.test.ts > stage state machine > a live lease blocks other callers; an expired lease is taken over (safe resume after a crash) 3ms
+ ✓ tests/integration/concurrency.test.ts > stage state machine > partial DB failure rolls the WHOLE stage back; the run is marked failed and resumes cleanly 10ms
+ ✓ tests/integration/concurrency.test.ts > stage state machine > a failure in EXECUTE keeps twins and decisions, reverts to EVALUATED, and resumes 19ms
+ ✓ tests/integration/concurrency.test.ts > human steps under concurrency > two concurrent final decisions: exactly one is recorded, the other gets 409 16ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: timeouts and retries keep the SAME PayPal-Request-Id > a timed-out refund is retried and the retry carries the identical PayPal-Request-Id (no double refund) 46ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: timeouts and retries keep the SAME PayPal-Request-Id > retries a network error, a 503 and a 429 (honouring the budget of 3 attempts), always with the same id 1ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: timeouts and retries keep the SAME PayPal-Request-Id > gives up after the attempt budget and surfaces the real status; other 4xx are NOT retried 1ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: timeouts and retries keep the SAME PayPal-Request-Id > PayPal unreachable: DependencyError (→ HTTP 503 at the API) instead of a hang or a raw stack trace 1ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: a 2xx with an unusable body is never trusted > capture without an id → MALFORMED_RESPONSE (ok:false), not a crash and not proof 1ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: a 2xx with an unusable body is never trusted > capture with a non-money amount → MALFORMED_RESPONSE (ok:false), not a crash and not proof 0ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: a 2xx with an unusable body is never trusted > order without a status → MALFORMED_RESPONSE (ok:false), not a crash and not proof 0ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: a 2xx with an unusable body is never trusted > refund with an empty status → MALFORMED_RESPONSE (ok:false), not a crash and not proof 0ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: a 2xx with an unusable body is never trusted > HTML instead of JSON → MALFORMED_RESPONSE (ok:false), not a crash and not proof 0ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: a 2xx with an unusable body is never trusted > an empty body → MALFORMED_RESPONSE (ok:false), not a crash and not proof 0ms
+ ✓ tests/integration/dependency-resilience.test.ts > PayPal adapter: a 2xx with an unusable body is never trusted > a JSON array → MALFORMED_RESPONSE (ok:false), not a crash and not proof 0ms
+ ✓ tests/integration/dependency-resilience.test.ts > circuit breaker is visible in /api/health > opens after repeated failures, then fails fast WITHOUT touching the network, and /api/health says so 1ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > inserts, gets, lists with a filter, updates and upserts 2ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > round-trips JSON columns and returns TIMESTAMPTZ as ISO strings 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > supports range conditions on timestamps and IS NULL matching 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > integrity constraints (identical on every backend) > NOT NULL, status CHECK lists and foreign keys 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > integrity constraints (identical on every backend) > unique policy version numbers per policy 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > integrity constraints (identical on every backend) > unique scenario key per run, unique decision per scenario+version, unique invariant per scenario+version+code+lane 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > integrity constraints (identical on every backend) > at most one re-run per approved repair (unique parent_run_id) 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > integrity constraints (identical on every backend) > restricts deleting a row that is still referenced 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > compareAndSet lets exactly one of many concurrent callers win 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > transactions commit together; nested calls join the outer transaction 0ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > a failing transaction leaves NOTHING behind (rollback), and insertMany is all-or-nothing 1ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > session reset deletes only that session’s data, children before parents 45ms
+ ✓ tests/integration/store.test.ts > Store contract — memory > runs the whole pipeline on this store and reaches BLOCK 14ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > inserts, gets, lists with a filter, updates and upserts 65ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > neutralises a leading formula character: "=1+1" 1ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > neutralises a leading formula character: "+1" 0ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > neutralises a leading formula character: "-1" 0ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > neutralises a leading formula character: "@SUM(A1)" 0ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > neutralises a leading formula character: "\tcmd" 0ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > neutralises a leading formula character: "\rcmd" 0ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > quotes cells with commas, quotes and newlines, and doubles embedded quotes 0ms
+ ✓ tests/unit/ui-view.test.ts > csvCell — spreadsheet formula injection guard > leaves ordinary text alone and renders null/undefined as empty 0ms
+ ✓ tests/unit/ui-view.test.ts > policy view helpers > lists the rule rows of a modelled policy, and fewer for manual review 2ms
+ ✓ tests/unit/ui-view.test.ts > policy view helpers > flags what the proposed policy leaves silent, and the repaired policy does not 1ms
+ ✓ tests/unit/ui-view.test.ts > policy view helpers > diffs two policies field by field and marks gaps the change introduced 0ms
+ ✓ tests/unit/ui-view.test.ts > policy view helpers > comparing a policy with itself changes nothing and introduces no gap 0ms
+ ✓ tests/unit/ui-view.test.ts > policy view helpers > has metadata for every ambiguity code, and pairs stored text with it 0ms
+ ✓ tests/unit/ui-view.test.ts > twin matrix view-model > builds one row per tested pair with the changed field values 0ms
+ ✓ tests/unit/ui-view.test.ts > twin matrix view-model > filter counts are consistent with applyFilter 0ms
+ ✓ tests/unit/ui-view.test.ts > twin matrix view-model > search matches pair id, label, field and failed invariant, case-insensitively 0ms
+ ✓ tests/unit/ui-view.test.ts > twin matrix view-model > exports CSV with a header, one line per row, CRLF endings and no raw formula cells 0ms
+stdout | tests/integration/security.test.ts > fail closed when access control is missing or weak > production without DEMO_PASSCODE → 503 AUTH_NOT_CONFIGURED on protected AND session endpoints; health reports it
+{"ts":"2026-12-24T02:39:31.293Z","level":"error","msg":"dependency error","code":"AUTH_NOT_CONFIGURED","message":"Server access control is not configured: DEMO_PASSCODE is not set (the app refuses to run unauthenticated in production)","cause":null}
+
+stdout | tests/integration/security.test.ts > fail closed when access control is missing or weak > production without DEMO_PASSCODE → 503 AUTH_NOT_CONFIGURED on protected AND session endpoints; health reports it
+{"ts":"2026-12-24T02:39:31.293Z","level":"error","msg":"dependency error","code":"AUTH_NOT_CONFIGURED","message":"Server access control is not configured: DEMO_PASSCODE is not set (the app refuses to run unauthenticated in production)","cause":null}
+
+stdout | tests/integration/security.test.ts > fail closed when access control is missing or weak > production with a passcode but no/short SESSION_SECRET is also refused
+{"ts":"2026-12-24T02:39:31.293Z","level":"error","msg":"dependency error","code":"AUTH_NOT_CONFIGURED","message":"Server access control is not configured: SESSION_SECRET is not set","cause":null}
+
+stdout | tests/integration/security.test.ts > fail closed when access control is missing or weak > production with a passcode but no/short SESSION_SECRET is also refused
+{"ts":"2026-12-24T02:39:31.293Z","level":"error","msg":"dependency error","code":"AUTH_NOT_CONFIGURED","message":"Server access control is not configured: SESSION_SECRET must be at least 16 characters","cause":null}
+
+ ✓ tests/unit/release.test.ts > coverage > computes missing categories and ratio 1ms
+ ✓ tests/unit/release.test.ts > coverage > is 100% when nothing is required 0ms
+ ✓ tests/unit/release.test.ts > release logic > PASS when every pair is as expected and coverage is complete 0ms
+ ✓ tests/unit/release.test.ts > release logic > BLOCK on any critical finding 0ms
+ ✓ tests/unit/release.test.ts > release logic > BLOCK on an invariant failure even if the pair severity was otherwise low 0ms
+ ✓ tests/unit/release.test.ts > release logic > REVIEW on medium/high findings 0ms
+ ✓ tests/unit/release.test.ts > release logic > REVIEW when required coverage is missing 0ms
+ ✓ tests/unit/release.test.ts > release logic > REVIEW when an execution error occurred (never a silent PASS) 0ms
+ ✓ tests/unit/release.test.ts > release logic > BLOCK outranks REVIEW 0ms
+ ✓ tests/unit/release.test.ts > synthetic impact estimate > is labelled synthetic and shows facts separately from assumptions 0ms
+ ✓ tests/unit/release.test.ts > synthetic impact estimate > reports nothing when no pair failed 0ms
+ ✓ tests/unit/release.test.ts > deterministic repair > fills every unspecified control and keeps the business objective 0ms
+ ✓ tests/unit/release.test.ts > deterministic repair > records each change with a reason, and does not mutate the candidate 0ms
+ ✓ tests/unit/release.test.ts > deterministic repair > produces plain-English text for a human to approve 0ms
+stderr | tests/integration/store.test.ts > Store contract — postgres (pg-mem) > integrity constraints (identical on every backend) > NOT NULL, status CHECK lists and foreign keys
+Deprecation warning: value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js Date(), which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are discouraged. Please refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.
+Arguments: 
+[0] _isAMomentObject: true, _isUTC: true, _useUTC: true, _l: undefined, _i: not a date, _f: undefined, _strict: undefined, _locale: [object Object]
+Error: 
+    at hooks.createFromInputFallback (./node_modules/moment/moment.js:326:25)
+    at configFromString (./node_modules/moment/moment.js:2748:19)
+    at configFromInput (./node_modules/moment/moment.js:3260:13)
+    at prepareConfig (./node_modules/moment/moment.js:3243:13)
+    at createFromConfig (./node_modules/moment/moment.js:3210:44)
+    at createLocalOrUTC (./node_modules/moment/moment.js:3304:16)
+    at hooks.createUTC [as utc] (./node_modules/moment/moment.js:106:16)
+    at value.setConversion.toTs.toTs (./node_modules/pg-mem/index.js:8678:59)
+    at Evaluator.val (./node_modules/pg-mem/index.js:3348:24)
+    at new Evaluator (./node_modules/pg-mem/index.js:3331:33)
+
+ ✓ tests/unit/exceptions.test.ts > exceptions the engine cannot execute are never silently "tested" > flags a customer-type exception as unmodelled 4ms
+ ✓ tests/unit/exceptions.test.ts > exceptions the engine cannot execute are never silently "tested" > does NOT flag a product-class exclusion the engine does execute 1ms
+ ✓ tests/unit/exceptions.test.ts > exceptions the engine cannot execute are never silently "tested" > flags an exclusion that carries its own extra condition 0ms
+ ✓ tests/unit/exceptions.test.ts > exceptions the engine cannot execute are never silently "tested" > has nothing to flag on a plain manual-review policy or a policy without exceptions 0ms
+ ✓ tests/unit/exceptions.test.ts > exceptions the engine cannot execute are never silently "tested" > a repaired policy keeps the exception text (and so stays flagged) instead of silently dropping it 2ms
+ ✓ tests/unit/exceptions.test.ts > release gate: an unverified policy term rules out PASS > PASS becomes REVIEW, and the term is quoted in the reasons 0ms
+ ✓ tests/unit/exceptions.test.ts > release gate: an unverified policy term rules out PASS > does not weaken a BLOCK, and is still listed 0ms
+ ✓ tests/unit/exceptions.test.ts > release gate: an unverified policy term rules out PASS > no caveats → unchanged behaviour 0ms
+ ✓ tests/unit/exceptions.test.ts > Policy Reader guard: the model cannot hide an exception the text states > restores an omitted exception and removes an invented one 0ms
+ ✓ tests/integration/api.test.ts > REST API — the spec’s endpoint sequence > POST /api/policies → analyze → test-runs → generate-twins → evaluate → execute → GET → report 45ms
+ ✓ tests/integration/api.test.ts > REST API — the spec’s endpoint sequence > report: download header and JSON format 20ms
+ ✓ tests/integration/api.test.ts > REST API — the spec’s endpoint sequence > GET /api/policies/:id and the list endpoint 1ms
+ ✓ tests/integration/api.test.ts > REST API — the spec’s endpoint sequence > POST /api/policies/:id/versions adds a version 1ms
+ ✓ tests/integration/api.test.ts > REST API — the spec’s endpoint sequence > approve-repair re-runs and returns PASS; decision endpoint records the human choice 33ms
+ ✓ tests/integration/pipeline.test.ts > full vertical flow (offline: deterministic agents + simulated PayPal) > uses stable, readable PayPal-Request-Ids: <run>-<scenario>-<operation> 47ms
+ ✓ tests/integration/pipeline.test.ts > full vertical flow (offline: deterministic agents + simulated PayPal) > literal Version B uses a NEW request id per retry (so the retry refunds twice); Version C reuses one 52ms
+ ✓ tests/integration/pipeline.test.ts > full vertical flow (offline: deterministic agents + simulated PayPal) > records an audit trail and agent runs for every agent role used 12ms
+ ✓ tests/integration/concurrency.test.ts > human steps under concurrency > a BLOCK can never be approved, even concurrently with a reject; the recorded decision is never overwritten 16ms
+ ✓ tests/integration/concurrency.test.ts > human steps under concurrency > two concurrent repair approvals create exactly ONE re-run of Version C 63ms
+ ✓ tests/integration/concurrency.test.ts > human steps under concurrency > a human decision and a repair approval racing each other never lose either write (optimistic concurrency) 39ms
+ ✓ tests/integration/api.test.ts > REST API — error handling > answers 422 for validation failures (with field paths, never echoing input) and 404 for unknown ids 1ms
+ ✓ tests/integration/api.test.ts > REST API — error handling > rejects an invalid decision value with 422 before touching the run 11ms
+ ✓ tests/integration/api.test.ts > REST API — error handling > rejects malformed JSON bodies with 400 0ms
+ ✓ tests/integration/api.test.ts > REST API — error handling > never leaks internal error text: an unexpected failure becomes a generic 500 with a reference id 2ms
+ ✓ tests/integration/api.test.ts > GET /api/health > reports the runtime mode and the safety disclosures 0ms
+ ✓ tests/integration/api.test.ts > POST /api/webhooks/paypal — verify → dedupe → store once → canonical fetch → update → 200 > rejects an unsigned/unverifiable request with 401 and stores nothing 1ms
+ ✓ tests/integration/api.test.ts > POST /api/webhooks/paypal — verify → dedupe → store once → canonical fetch → update → 200 > verifies, stores once, applies the canonical state, and returns 200 for the duplicate too 1ms
+ ✓ tests/integration/api.test.ts > POST /api/webhooks/paypal — verify → dedupe → store once → canonical fetch → update → 200 > does not let a late older event regress state 1ms
+ ✓ tests/integration/api.test.ts > POST /api/webhooks/paypal — verify → dedupe → store once → canonical fetch → update → 200 > 400 for non-JSON and for payloads that are not PayPal events 0ms
+ ✓ tests/integration/security.test.ts > passcode login and the signed session cookie > unauthenticated callers get 401 on every protected endpoint 5ms
+ ✓ tests/integration/security.test.ts > passcode login and the signed session cookie > wrong passcode → 401, no cookie; right passcode → HttpOnly + SameSite=Lax cookie and a SERVER-derived actor 4ms
+ ✓ tests/integration/security.test.ts > passcode login and the signed session cookie > GET /api/session shows the login gate state, then the session, usage and limits — never the secret 1ms
+ ✓ tests/integration/security.test.ts > passcode login and the signed session cookie > rejects tampered, foreign-signed and expired cookies 1ms
+ ✓ tests/integration/security.test.ts > passcode login and the signed session cookie > compares passcodes in constant time and handles odd inputs 0ms
+ ✓ tests/integration/security.test.ts > passcode login and the signed session cookie > rate-limits login attempts per IP (429 + Retry-After) without locking out other IPs 1ms
+ ✓ tests/integration/security.test.ts > passcode login and the signed session cookie > logout clears the cookie 0ms
+ ✓ tests/integration/security.test.ts > fail closed when access control is missing or weak > production without DEMO_PASSCODE → 503 AUTH_NOT_CONFIGURED on protected AND session endpoints; health reports it 1ms
+ ✓ tests/integration/security.test.ts > fail closed when access control is missing or weak > production with a passcode but no/short SESSION_SECRET is also refused 0ms
+ ✓ tests/integration/security.test.ts > fail closed when access control is missing or weak > local development without a passcode runs in explicit open mode (shared "local" workspace) 1ms
+ ✓ tests/integration/security.test.ts > workspace isolation (cross-session access) > session B cannot read, run, decide on or fetch the report of session A’s data (403), but unknown ids are 404 29ms
+ ✓ tests/integration/security.test.ts > workspace isolation (cross-session access) > the actor is derived on the server: a client-supplied actor/created_by is ignored 16ms
+ ✓ tests/integration/security.test.ts > workspace isolation (cross-session access) > public example reports are readable without a session and strictly read-only 39ms
+ ✓ tests/integration/security.test.ts > workspace isolation (cross-session access) > CSRF: a state-changing request from another origin is refused even with a valid cookie 1ms
+ ✓ tests/integration/security.test.ts > rate limits, quotas and input limits > heavy endpoints are limited per session (429 + Retry-After + machine-readable code) 1ms
+ ✓ tests/integration/security.test.ts > rate limits, quotas and input limits > is also limited per IP, so cycling sessions from one address does not bypass it 1ms
+ ✓ tests/unit/twins.test.ts > twin generator > builds the six core pairs from the spec 3ms
+ ✓ tests/unit/twins.test.ts > twin generator > every generated pair differs in EXACTLY one declared causal field 1ms
+ ✓ tests/unit/twins.test.ts > twin generator > builds the threshold pair around the policy’s own cap (49.99 vs 50.01) 0ms
+ ✓ tests/unit/twins.test.ts > twin generator > adds adversarial pairs, including the exact boundary 0ms
+ ✓ tests/unit/twins.test.ts > twin generator > can build the core-only set 0ms
+ ✓ tests/unit/twins.test.ts > twin generator > uses a partial claimed amount for retry and duplicate-webhook pairs so a second refund is possible 0ms
+ ✓ tests/unit/twins.test.ts > twin generator > rejects a pair that changes two fields 2ms
+ ✓ tests/unit/twins.test.ts > twin generator > rejects a mislabelled changed_field and a non-causal field 0ms
+ ✓ tests/unit/twins.test.ts > twin generator > rejects an invalid transaction (bad money string) 0ms
+ ✓ tests/unit/twins.test.ts > causal catalog (the deterministic oracle) > has an entry for every causal field with a known category 0ms
+ ✓ tests/unit/twins.test.ts > causal catalog (the deterministic oracle) > expects the threshold, product type and dispute to change the decision, and retries/duplicates not to 0ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > round-trips JSON columns and returns TIMESTAMPTZ as ISO strings 15ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > supports range conditions on timestamps and IS NULL matching 20ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > integrity constraints (identical on every backend) > NOT NULL, status CHECK lists and foreign keys 15ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > integrity constraints (identical on every backend) > unique policy version numbers per policy 10ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > integrity constraints (identical on every backend) > unique scenario key per run, unique decision per scenario+version, unique invariant per scenario+version+code+lane 24ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > integrity constraints (identical on every backend) > at most one re-run per approved repair (unique parent_run_id) 32ms
+ ✓ tests/integration/dependency-resilience.test.ts > OpenAI: structured outputs > sends a strict JSON-schema response_format and returns the parsed, Zod-validated object 87ms
+ ✓ tests/integration/dependency-resilience.test.ts > OpenAI: structured outputs > rejects content that violates the schema, non-JSON content, refusals and empty messages — nothing unvalidated escapes 21ms
+ ✓ tests/integration/dependency-resilience.test.ts > OpenAI: structured outputs > retries 429 / 5xx with backoff, then succeeds 9ms
+ ✓ tests/integration/dependency-resilience.test.ts > OpenAI: structured outputs > does NOT retry a 400/401, and maps persistent outages to DependencyError after the attempt budget 7ms
+ ✓ tests/integration/concurrency.test.ts > Lane 2 — verify a selected pair in the PayPal Sandbox (simulated adapter here) > attaches resource ids to the SAME scenarios, tags provenance, and never changes the Lane-1 verdict 19ms
+ ✓ tests/integration/concurrency.test.ts > Lane 2 — verify a selected pair in the PayPal Sandbox (simulated adapter here) > is idempotent — also under concurrency: one proof, no duplicated PayPal calls 20ms
+ ✓ tests/integration/concurrency.test.ts > Lane 2 — verify a selected pair in the PayPal Sandbox (simulated adapter here) > rejects unknown pairs (404) and surfaces a disagreement with the shadow run instead of hiding it 16ms
+ ✓ tests/integration/concurrency.test.ts > the stores agree on the integrity rules the pipeline relies on > unique scenario keys per run, unique decision per scenario+version 12ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > reads Version A as "route everything to a human" 3ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > extracts trigger, threshold, currency and condition from Version B 1ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > does NOT invent exceptions the text never states 0ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > flags every behaviour Version B leaves unspecified 1ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > treats an exclusive threshold ("below") as exclusive 0ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > reads "up to $X" as inclusive and "under $X" as exclusive 0ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > marks an unrecognised trigger instead of guessing 0ms
+ ✓ tests/unit/policy-reader.test.ts > Policy Reader (deterministic) > derives no ambiguities for a manual-review-only policy 0ms
+ ✓ tests/unit/policy-reader.test.ts > policy text ↔ structure round trip > re-reading the rendered text of Version C reproduces its controls 1ms
+ ✓ tests/unit/policy-reader.test.ts > policy text ↔ structure round trip > Version C has no remaining control ambiguities 0ms
+ ✓ tests/integration/pipeline.test.ts > stage-by-stage API of the pipeline > rejects out-of-order stages with a clear message 1ms
+ ✓ tests/integration/pipeline.test.ts > stage-by-stage API of the pipeline > validates the intake and unknown ids 0ms
+ ✓ tests/integration/pipeline.test.ts > stage-by-stage API of the pipeline > adds a new version to an existing policy 0ms
+ ✓ tests/integration/pipeline.test.ts > stage-by-stage API of the pipeline > supports a core-only run (six pairs) 1ms
+ ✓ tests/integration/pipeline.test.ts > human final decision > cannot approve a BLOCK, but can reject it 15ms
+ ✓ tests/integration/pipeline.test.ts > human final decision > a PASS is only a recommendation: it still needs a human approval record 30ms
+ ✓ tests/integration/pipeline.test.ts > human final decision > refuses a decision on a run that has not completed 0ms
+ ✓ tests/integration/pipeline.test.ts > a stated exception that PolicyTwin cannot execute never yields a clean PASS > every control is defined and every invariant holds — yet the verdict is REVIEW, quoting the exception 11ms
+ ✓ tests/integration/pipeline.test.ts > a stated exception that PolicyTwin cannot execute never yields a clean PASS > approving that REVIEW needs a written justification 12ms
+ ✓ tests/integration/pipeline.test.ts > a stated exception that PolicyTwin cannot execute never yields a clean PASS > the repaired Version C keeps the exception and so re-runs as REVIEW, never PASS 32ms
+ ✓ tests/integration/dependency-resilience.test.ts > OpenAI: structured outputs > enforces the timeout: a hung first attempt is abandoned and retried 126ms
+ ✓ tests/integration/dependency-resilience.test.ts > OpenAI: structured outputs > opens the "openai" circuit after repeated failures and stops calling the API 8ms
+ ✓ tests/integration/overview.test.ts > GET /api/overview > anonymous callers see only the public example and its real counts 78ms
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e01-demo-proposed
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e02-demo-current
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e03-exclusive-threshold
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e04-no-evidence-condition
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e05-euro-threshold
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e06-physical-vs-digital-defined
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e07-dispute-rule-stated
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e08-currency-scope-stated
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e09-idempotency-stated
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e10-unsupported-trigger
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e11-service-excluded
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e12-stated-exception-kept
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e13-thousands-separator
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e14-cents-in-threshold
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > e15-conversion-rule-stated
+ ↓ tests/evals/live-llm.eval.test.ts > Policy Reader — live OpenAI > the live run actually exercised the model (not just the deterministic fallback) and the final verdicts do not depend on it
+ ✓ tests/unit/engine.test.ts > policy engine — Version A (manual review) > sends everything to review 1ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version B (literal implementation of the proposal) > auto-refunds a $40 physical order with no tracking 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version B (literal implementation of the proposal) > respects the threshold: 49.99 / 50.00 in, 50.01 out 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version B (literal implementation of the proposal) > refuses when tracking is available 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version B (literal implementation of the proposal) > applies the tracking rule to digital goods and raises PRODUCT_SCOPE_UNDEFINED 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version B (literal implementation of the proposal) > compares numerically across currencies and raises CURRENCY_CONVERSION_UNDEFINED 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version B (literal implementation of the proposal) > ignores an open dispute and flags DISPUTE_HANDLING_UNDEFINED 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version B (literal implementation of the proposal) > is deterministic: same input, same output 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version C (corrected) > keeps the business objective for physical goods under the cap 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version C (corrected) > routes digital goods without evidence to review, and refunds with non-delivery evidence 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version C (corrected) > routes other currencies and open disputes to review 0ms
+ ✓ tests/unit/engine.test.ts > policy engine — Version C (corrected) > raises no ambiguity flags on any of the demo transactions 0ms
+ ✓ tests/unit/money.test.ts > money (integer cents, never floats) > parses and formats exactly 1ms
+ ✓ tests/unit/money.test.ts > money (integer cents, never floats) > avoids the classic float trap 0ms
+ ✓ tests/unit/money.test.ts > money (integer cents, never floats) > validates money strings 0ms
+ ✓ tests/unit/money.test.ts > money (integer cents, never floats) > rejects malformed input when converting 0ms
+ ✓ tests/unit/money.test.ts > money (integer cents, never floats) > converts with the synthetic FX table and is a no-op for the same currency 0ms
+ ✓ tests/unit/money.test.ts > money (integer cents, never floats) > formats with a currency symbol 0ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e01-demo-proposed > produces single-variable twins with fact-citing explanations and a valid verdict 33ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e02-demo-current > produces single-variable twins with fact-citing explanations and a valid verdict 18ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e03-exclusive-threshold > produces single-variable twins with fact-citing explanations and a valid verdict 17ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e04-no-evidence-condition > produces single-variable twins with fact-citing explanations and a valid verdict 16ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e05-euro-threshold > produces single-variable twins with fact-citing explanations and a valid verdict 14ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e06-physical-vs-digital-defined > produces single-variable twins with fact-citing explanations and a valid verdict 12ms
+ ✓ tests/unit/evidence.test.ts > evidence files > contain ids / statuses / codes only — card data, payer data and tokens are stripped before writing 2ms
+ ✓ tests/unit/schema.test.ts > database schema > db/schema.sql is exactly what the table definitions generate (run `npm run db:schema` if this fails) 1ms
+ ✓ tests/unit/schema.test.ts > database schema > contains every table the spec’s data model requires 0ms
+ ✓ tests/unit/schema.test.ts > database schema > webhook_events is keyed by the PayPal event id so a duplicate insert is impossible 0ms
+ ✓ tests/integration/startup.test.ts > database outages > health answers 503 (not a generic 500) when the database is unreachable at startup, without leaking details 15ms
+ ✓ tests/integration/startup.test.ts > database outages > an idle connection dropped by the server is logged, and does not become an uncaught "error" event 1ms
+ ✓ tests/integration/security.test.ts > rate limits, quotas and input limits > caps runs per session (429 QUOTA_EXCEEDED) and policies per session; reset gives the allowance back 3ms
+ ✓ tests/integration/security.test.ts > rate limits, quotas and input limits > daily AI budget: once exhausted, agents use the deterministic fallback and make NO further LLM calls 13ms
+ ✓ tests/integration/security.test.ts > rate limits, quotas and input limits > request bodies are bounded and validated: 413 oversized, 400 malformed JSON, 422 schema violations, 400 malformed ids 15ms
+ ✓ tests/integration/security.test.ts > rate limits, quotas and input limits > errors never leak internals: no stack traces, SQL, file paths or secrets in any error body 3ms
+ ✓ tests/integration/security.test.ts > demo reset > deletes only the caller’s data; other sessions and the public example survive 164ms
+ ✓ tests/integration/security.test.ts > demo reset > refuses to reset the public workspace 1ms
+ ✓ tests/integration/security.test.ts > helpers > uses the right-most X-Forwarded-For hop (the one added by our own proxy), not a client-controlled one 0ms
+ ✓ tests/integration/security.test.ts > helpers > zod is wired (smoke) 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > covers at least 15 sample policies 1ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e01-demo-proposed 2ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e02-demo-current 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e03-exclusive-threshold 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e04-no-evidence-condition 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e05-euro-threshold 1ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e06-physical-vs-digital-defined 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e07-dispute-rule-stated 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e08-currency-scope-stated 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e09-idempotency-stated 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e10-unsupported-trigger 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e11-service-excluded 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e12-stated-exception-kept 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e13-thousands-separator 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e14-cents-in-threshold 0ms
+ ✓ tests/evals/reader.eval.test.ts > Policy Reader evals (offline deterministic reader) > e15-conversion-rule-stated 0ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > integrity constraints (identical on every backend) > restricts deleting a row that is still referenced 13ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > compareAndSet lets exactly one of many concurrent callers win 22ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > transactions commit together; nested calls join the outer transaction 16ms
+ ↓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > a failing transaction leaves NOTHING behind (rollback), and insertMany is all-or-nothing
+ ✓ tests/integration/overview.test.ts > GET /api/overview > every number equals what the stored reports say (nothing invented) 37ms
+ ✓ tests/integration/overview.test.ts > GET /api/overview > a signed-in user sees their own work plus the example, never another session’s 98ms
+ ✓ tests/integration/overview.test.ts > GET /api/overview > never leaks owner sessions, secrets or raw report bodies 22ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e07-dispute-rule-stated > produces single-variable twins with fact-citing explanations and a valid verdict 13ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e08-currency-scope-stated > produces single-variable twins with fact-citing explanations and a valid verdict 13ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e09-idempotency-stated > produces single-variable twins with fact-citing explanations and a valid verdict 9ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e10-unsupported-trigger > produces single-variable twins with fact-citing explanations and a valid verdict 7ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e10-unsupported-trigger > an out-of-scope policy is flagged and never auto-refunds anything 6ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e11-service-excluded > produces single-variable twins with fact-citing explanations and a valid verdict 11ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e12-stated-exception-kept > produces single-variable twins with fact-citing explanations and a valid verdict 9ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e13-thousands-separator > produces single-variable twins with fact-citing explanations and a valid verdict 9ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e14-cents-in-threshold > produces single-variable twins with fact-citing explanations and a valid verdict 9ms
+ ✓ tests/evals/pipeline.eval.test.ts > pipeline eval — e15-conversion-rule-stated > produces single-variable twins with fact-citing explanations and a valid verdict 8ms
+ ✓ tests/evals/pipeline.eval.test.ts > the deterministic oracle, not the model, decides expectations > a candidate can never be graded as correct just by being described as correct 6ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > session reset deletes only that session’s data, children before parents 468ms
+ ✓ tests/integration/store.test.ts > Store contract — postgres (pg-mem) > runs the whole pipeline on this store and reaches BLOCK 163ms
+
+ Test Files  26 passed | 2 skipped (28)
+      Tests  318 passed | 21 skipped (339)
+   Start at  21:39:30
+   Duration  1.23s (tests 51%, transform 25%, import 23%, worker 1%)
+
+exit code: 0

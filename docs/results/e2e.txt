@@ -1,0 +1,40 @@
+$ npx playwright test --reporter=list
+
+Running 27 tests using 3 workers
+
+(node:11547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11546) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/demo.spec.ts:13:3 › access › without a session the app shows the login gate, rejects a wrong passcode, and accepts the right one (735ms)
+  ✓   4 tests/e2e/demo.spec.ts:28:1 › overview: disclosures, honest scope, and the interactive twin lab (362ms)
+  ✓   3 tests/e2e/a11y.spec.ts:23:3 › axe — signed out › login gate (1.3s)
+  ✓   5 tests/e2e/demo.spec.ts:63:1 › wizard validates each step, shows a live preview, and can go back (480ms)
+  ✓   2 tests/e2e/ui.spec.ts:10:3 › guided demo › creates a fictional policy, runs it, and stops at the Release Gate without approving anything (2.1s)
+  ✓   8 tests/e2e/ui.spec.ts:31:3 › guided demo › can be cancelled before it starts (290ms)
+  ✓   9 tests/e2e/ui.spec.ts:42:3 › command palette, help and keyboard › Ctrl/⌘+K opens the palette, filters, navigates with Enter, and Esc closes (331ms)
+  ✓  10 tests/e2e/ui.spec.ts:61:3 › command palette, help and keyboard › the search button and "/" shortcut open it; it finds the shared example policy (325ms)
+  ✓  11 tests/e2e/ui.spec.ts:73:3 › command palette, help and keyboard › "?" opens help with shortcuts and what the product does not claim (280ms)
+  ✓  12 tests/e2e/ui.spec.ts:85:3 › command palette, help and keyboard › typing in a field never triggers a global shortcut (311ms)
+  ✓   6 tests/e2e/a11y.spec.ts:35:3 › axe — signed in › overview, and its command palette and help dialog (3.0s)
+  ✓  13 tests/e2e/ui.spec.ts:95:3 › command palette, help and keyboard › skip link jumps to the main content, and run tabs follow the arrow-key tab pattern (2.0s)
+  ✓  15 tests/e2e/ui.spec.ts:118:3 › states and honesty › an unknown run and an unknown policy show a recovery state, not a blank page or a stack trace (402ms)
+  ✓  16 tests/e2e/ui.spec.ts:128:3 › states and honesty › anonymous visitors can read the shared example, but cannot act on it (355ms)
+  ✓  17 tests/e2e/ui.spec.ts:139:3 › states and honesty › "Reset my workspace" asks first, then deletes only this session’s data (2.8s)
+  ✓  14 tests/e2e/a11y.spec.ts:49:3 › axe — signed in › wizard (all three steps) and the policy workspace (5.0s)
+  ✓  18 tests/e2e/ui.spec.ts:159:3 › states and honesty › the sign-out control ends the session and brings back the gate (398ms)
+  ✓  20 tests/e2e/ui.spec.ts:169:3 › reduced motion › animations collapse to (effectively) nothing and the UI still works (271ms)
+  ✓  21 tests/e2e/ui.spec.ts:184:3 › mobile (390 × 844) › navigation sheet, no horizontal scroll, and the mode badge stays visible (738ms)
+  ✓  22 tests/e2e/ui.spec.ts:200:3 › mobile (390 × 844) › wizard, run, matrix cards and evidence sheet all fit a phone (2.0s)
+  ✓   7 tests/e2e/demo.spec.ts:93:1 › block → repair → re-run → pass → human decision (13.2s)
+  ✓  19 tests/e2e/a11y.spec.ts:73:3 › axe — signed in › run: matrix, evidence drawer, inspector, release gate and confirm dialog (7.1s)
+  ✓  24 tests/e2e/a11y.spec.ts:96:3 › axe — signed in › lists and status pages (3.7s)
+  ✓  23 tests/e2e/demo.spec.ts:228:1 › policy workspace → run history lists the finished run, and a run can be reopened (5.9s)
+  ✓  26 tests/e2e/demo.spec.ts:242:1 › API health reports offline mode and disclosures (4ms)
+  ✓  25 tests/e2e/a11y.spec.ts:112:3 › axe — signed in › error recovery state (904ms)
+  ✓  27 tests/e2e/a11y.spec.ts:121:3 › axe — mobile › overview, navigation sheet and run on a phone (4.5s)
+
+  27 passed (26.7s)
+exit code: 0
