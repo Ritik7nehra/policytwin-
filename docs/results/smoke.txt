@@ -1,0 +1,17 @@
+$ bash scripts/smoke.sh
+▲ Next.js 16.4.5
+- Local:         http://localhost:3299
+- Network:       (removed)
+✓ Ready in 42ms
+✓ Running next.config.mjs took 5ms
+{"ts":"2026-12-24T02:39:54.210Z","level":"info","msg":"public example seeded","policy_id":"pol_public_example"}
+{"ok":true,"status":"healthy","runtime":{"paypal_mode":"simulated","paypal_label":"Simulated PayPal Sandbox (in-process — not PayPal)","ai_mode":"deterministic","ai_model":"offline-deterministic","db_mode":"memory","lane1_mode":"simulated","lane2_mode":"simulated","lane2_label":"Simulated PayPal Sandbox (in-process — not PayPal)"},"checks":{"database":"ok","access_control":"passcode"},"dependencies":[],"queue":{"queued":0,"running":0,"failed":0,"done":0},"auth":{"required":true,"configured":true},"disclosures":["The policies are fictional examples.","The impact data is synthetic.","The Sandbox uses test money (or an in-process simulator when no Sandbox credentials are configured).","PolicyTwin does not represent PayPal’s current internal systems.","It is not legal or compliance advice.","The AI recommends; deterministic rules verify.","A human makes the final release decision."],"tagline":"PolicyTwin helps teams discover policy ambiguity and financial regressions before release."}
+▲ Next.js 16.4.5
+- Local:         http://localhost:3299
+- Network:       (removed)
+✓ Ready in 37ms
+✓ Running next.config.mjs took 5ms
+{"ts":"2026-12-24T02:39:55.346Z","level":"info","msg":"public example seeded","policy_id":"pol_public_example"}
+{"ok":true,"status":"healthy","runtime":{"paypal_mode":"simulated","paypal_label":"Simulated PayPal Sandbox (in-process — not PayPal)","ai_mode":"deterministic","ai_model":"offline-deterministic","db_mode":"memory","lane1_mode":"simulated","lane2_mode":"simulated","lane2_label":"Simulated PayPal Sandbox (in-process — not PayPal)"},"checks":{"database":"ok","access_control":"passcode"},"dependencies":[],"queue":{"queued":0,"running":0,"failed":0,"done":0},"auth":{"required":true,"configured":true},"disclosures":["The policies are fictional examples.","The impact data is synthetic.","The Sandbox uses test money (or an in-process simulator when no Sandbox credentials are configured).","PolicyTwin does not represent PayPal’s current internal systems.","It is not legal or compliance advice.","The AI recommends; deterministic rules verify.","A human makes the final release decision."],"tagline":"PolicyTwin helps teams discover policy ambiguity and financial regressions before release."}
+smoke test passed (database: memory)
+exit code: 0

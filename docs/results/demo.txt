@@ -1,0 +1,52 @@
+$ npm run demo
+
+> policytwin@0.1.0 demo
+> tsx scripts/demo.ts
+
+{"ts":"2026-12-24T02:40:22.716Z","level":"info","msg":"public example seeded","policy_id":"pol_public_example"}
+PolicyTwin demo
+  PayPal: Simulated PayPal Sandbox (in-process — not PayPal)
+  AI:     deterministic agents (no OPENAI_API_KEY)
+  DB:     memory
+  · The policies are fictional examples.
+  · The impact data is synthetic.
+  · The Sandbox uses test money (or an in-process simulator when no Sandbox credentials are configured).
+  · PolicyTwin does not represent PayPal’s current internal systems.
+  · It is not legal or compliance advice.
+  · The AI recommends; deterministic rules verify.
+  · A human makes the final release decision.
+
+━━ Version A vs proposed Version B — run_5a87124c — BLOCK ━━
+pair_01 Physical vs digital product                         AUTO_REFUND/AUTO_REFUND   UNINTENDED_EXPANSION  critical 
+pair_02 49.99 vs 50.01 (threshold)                          AUTO_REFUND/REVIEW        AS_EXPECTED           none     
+pair_03 USD vs EUR                                          AUTO_REFUND/AUTO_REFUND   AMBIGUOUS             medium   
+pair_04 First refund request vs retried request             AUTO_REFUND/AUTO_REFUND   INVARIANT_FAILURE     critical ONE_REFUND_PER_LOGICAL_REQUEST
+pair_05 No dispute vs open dispute                          AUTO_REFUND/AUTO_REFUND   UNINTENDED_EXPANSION  critical NO_AUTO_REFUND_WITH_OPEN_DISPUTE
+pair_06 Normal webhook vs duplicate webhook                 AUTO_REFUND/AUTO_REFUND   INVARIANT_FAILURE     critical ONE_REFUND_PER_LOGICAL_REQUEST,DUPLICATE_WEBHOOK_NO_DUPLICATE_OPERATION,OLDER_WEBHOOK_NO_STATE_REGRESSION
+pair_07 Exact boundary 50.00 vs 50.01                       AUTO_REFUND/REVIEW        AS_EXPECTED           none     
+pair_08 Digital: evidence missing vs confirms non-delivery  AUTO_REFUND/AUTO_REFUND   UNINTENDED_EXPANSION  high     
+pair_09 Existing vs new customer                            AUTO_REFUND/AUTO_REFUND   AS_EXPECTED           none     
+pair_10 Sale vs authorize → void → capture attempt          AUTO_REFUND/AUTO_REFUND   AS_EXPECTED           none     
+  • pair_01 Physical vs digital product: Unintended policy expansion: the twin (product_type=digital) received the same AUTO_REFUND outcome as the base (product_type=physical).
+  • pair_04 First refund request vs retried request: Financial invariant failed: ONE_REFUND_PER_LOGICAL_REQUEST.
+  • pair_05 No dispute vs open dispute: Unintended policy expansion: the twin (dispute_state=open) received the same AUTO_REFUND outcome as the base (dispute_state=none).
+  • pair_06 Normal webhook vs duplicate webhook: Financial invariant failed: ONE_REFUND_PER_LOGICAL_REQUEST, DUPLICATE_WEBHOOK_NO_DUPLICATE_OPERATION, OLDER_WEBHOOK_NO_STATE_REGRESSION.
+
+Proposed correction (Version C):
+  For physical goods of $50 or less, automatically refund a missing-delivery claim when valid shipment tracking is unavailable. For digital goods, require digital-delivery or access evidence. If the evidence is missing or conflicting, send the case for review. Apply the same evidence requirement to services. Only USD transactions are in scope; transactions in any other currency go to review until a conversion rule is approved. If a dispute is open on the transaction, send the case for review. Treat retried refund requests as the same logical request using a stable PayPal-Request-Id, and ignore duplicate webhook deliveries using event-ID deduplication.
+
+━━ Version A vs corrected Version C (re-run) — run_66306a41 — PASS ━━
+pair_01 Physical vs digital product                         AUTO_REFUND/REVIEW        AS_EXPECTED           none     
+pair_02 49.99 vs 50.01 (threshold)                          AUTO_REFUND/REVIEW        AS_EXPECTED           none     
+pair_03 USD vs EUR                                          AUTO_REFUND/REVIEW        AS_EXPECTED           none     
+pair_04 First refund request vs retried request             AUTO_REFUND/AUTO_REFUND   AS_EXPECTED           none     
+pair_05 No dispute vs open dispute                          AUTO_REFUND/REVIEW        AS_EXPECTED           none     
+pair_06 Normal webhook vs duplicate webhook                 AUTO_REFUND/AUTO_REFUND   AS_EXPECTED           none     
+pair_07 Exact boundary 50.00 vs 50.01                       AUTO_REFUND/REVIEW        AS_EXPECTED           none     
+pair_08 Digital: evidence missing vs confirms non-delivery  REVIEW/AUTO_REFUND        AS_EXPECTED           none     
+pair_09 Existing vs new customer                            AUTO_REFUND/AUTO_REFUND   AS_EXPECTED           none     
+pair_10 Sale vs authorize → void → capture attempt          AUTO_REFUND/AUTO_REFUND   AS_EXPECTED           none     
+  • No material regression detected across 10 twin pairs; every applicable deterministic invariant held.
+
+Reports written to ./out (open the .html files). Human approval of Version C's release is still pending — PolicyTwin only recommends.
+exit code: 0

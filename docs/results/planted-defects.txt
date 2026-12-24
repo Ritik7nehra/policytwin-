@@ -1,0 +1,28 @@
+$ npm run test:regressions
+
+> policytwin@0.1.0 test:regressions
+> node scripts/regression-check.mjs
+
+CAUGHT  Refund cap off by one: an amount exactly at the cap is no longer refunded
+        6 failing, e.g. api.test.ts › REST API — the spec’s endpoint sequence approve-repair re-runs and returns PASS; decision endpoint records the human choice
+CAUGHT  PayPal-Request-Id ignored: a retried request refunds twice
+        11 failing, e.g. api.test.ts › REST API — the spec’s endpoint sequence approve-repair re-runs and returns PASS; decision endpoint records the human choice
+CAUGHT  Release gate: a failed financial invariant no longer blocks
+        1 failing, e.g. release.test.ts › release logic BLOCK on an invariant failure even if the pair severity was otherwise low
+CAUGHT  A human can approve a BLOCKed release
+        3 failing, e.g. api.test.ts › REST API — the spec’s endpoint sequence approve-repair re-runs and returns PASS; decision endpoint records the human choice
+CAUGHT  Production PayPal host accepted
+        2 failing, e.g. live-adapter.test.ts › sandbox host guard refuses production, look-alikes, plain http and garbage
+CAUGHT  One session can read another session’s data
+        1 failing, e.g. security.test.ts › workspace isolation (cross-session access) session B cannot read, run, decide on or fetch the report of session A’s data (403), but unknown ids are 404
+CAUGHT  Cross-origin (CSRF) requests accepted
+        1 failing, e.g. security.test.ts › workspace isolation (cross-session access) CSRF: a state-changing request from another origin is refused even with a valid cookie
+CAUGHT  Webhook marked PROCESSED although the canonical fetch failed (event lost)
+        8 failing, e.g. webhook-lifecycle.test.ts › failure → FAILED_RETRYABLE → redelivery canonical fetch returns 503: event is NOT processed, state unchanged, failure + backoff recorded, job re-queued
+CAUGHT  Payer details no longer stripped from stored evidence
+        1 failing, e.g. sanitize.test.ts › sanitizeFinancialEvidence drops the whole payer and card sub-trees, including fields it has never heard of
+CAUGHT  Live stage lease ignored: two workers run the same stage
+        1 failing, e.g. concurrency.test.ts › stage state machine a live lease blocks other callers; an expired lease is taken over (safe resume after a crash)
+
+10/10 planted defects caught
+exit code: 0

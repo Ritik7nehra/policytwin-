@@ -1,0 +1,58 @@
+$ npm run build
+
+> policytwin@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.5 (webpack)
+✓ Running next.config.mjs took 5ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 791ms
+  Running TypeScript ...
+  Finished TypeScript in 756ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/9) ...
+  Generating static pages using 11 workers (2/9) 
+  Generating static pages using 11 workers (4/9) 
+  Generating static pages using 11 workers (6/9) 
+✓ Generating static pages using 11 workers (9/9) in 192ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/evidence
+├ ƒ /api/health
+├ ƒ /api/overview
+├ ƒ /api/policies
+├ ƒ /api/policies/[id]
+├ ƒ /api/policies/[id]/analyze
+├ ƒ /api/policies/[id]/versions
+├ ƒ /api/session
+├ ƒ /api/session/reset
+├ ƒ /api/test-runs
+├ ƒ /api/test-runs/[id]
+├ ƒ /api/test-runs/[id]/approve-repair
+├ ƒ /api/test-runs/[id]/decision
+├ ƒ /api/test-runs/[id]/evaluate
+├ ƒ /api/test-runs/[id]/execute
+├ ƒ /api/test-runs/[id]/generate-twins
+├ ƒ /api/test-runs/[id]/report
+├ ƒ /api/test-runs/[id]/resume
+├ ƒ /api/test-runs/[id]/sandbox-proof
+├ ƒ /api/webhooks/paypal
+├ ○ /evidence
+├ ○ /policies
+├ ƒ /policies/[id]
+├ ○ /policies/new
+├ ○ /reports
+├ ○ /runs
+├ ƒ /runs/[id]
+└ ○ /status
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit code: 0
