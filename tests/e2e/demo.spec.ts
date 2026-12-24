@@ -126,7 +126,8 @@ test('block → repair → re-run → pass → human decision', async ({ page, r
   await expect(page.getByTestId('filter-INVARIANT_FAILURE')).toHaveAttribute('aria-pressed', 'true');
   await expect(grid.locator('.ag-row')).toHaveCount(3); // retry (pair_04), open dispute (pair_05), duplicate webhook (pair_06)
   await page.getByTestId('filter-CRITICAL_REGRESSION').click();
-  expect(await grid.locator('.ag-row').count()).toBeGreaterThanOrEqual(4);
+  // Poll: the grid re-renders after the click, so a one-off count() can still see the previous filter's rows.
+  await expect.poll(() => grid.locator('.ag-row').count()).toBeGreaterThanOrEqual(4);
   await page.getByTestId('filter-ALL').click();
   await page.getByTestId('matrix-search').fill('webhook');
   await expect(page.getByTestId('matrix-count')).not.toContainText('10 of 10');

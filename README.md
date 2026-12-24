@@ -52,6 +52,18 @@ Click **Run demo scenario** (sidebar or hero) for the guided run, or **New polic
 | Re-run | Every scenario re-runs against C → **PASS** (the original objective — auto-refund physical goods ≤ $50 — is preserved) |
 | Decision | A human approves or rejects the release. A BLOCK cannot be approved; a REVIEW needs a written justification. The guided demo **stops at the Release Gate** and never approves anything for you |
 
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | System diagram, run lifecycle, design choices and their costs |
+| [Test plan](docs/TEST_PLAN.md) | Risks, test layers, the bugs the tests are proven to catch |
+| [Operations](docs/OPERATIONS.md) | Build, configuration, database, deployment, health checks, logs, recovery |
+| [Live validation](docs/LIVE_VALIDATION.md) | Manual checks against real PayPal Sandbox and OpenAI |
+| [Design tokens](docs/DESIGN_TOKENS.md) | Design system and accessibility status |
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every pull request and push to `main`.
+
 ## The interface
 
 | Screen | Route | What it is |
@@ -191,16 +203,15 @@ npm run build && PW_CHROMIUM_PATH=/path/to/chromium npm run test:e2e   # Playwri
 
 ### What has and has not been verified
 
-**Run and passing (in the build environment, last run):**
-TypeScript strict typecheck · **328 Vitest tests pass, 21 opt-in live tests skipped** (including the real-PostgreSQL 16 suite via `TEST_DATABASE_URL`) ·
-**27 Playwright tests pass** in Chromium against a fresh production server (6 journey + 14 interaction + 7 axe) · production `next build` · `npm audit`: 0 vulnerabilities ·
-`npm run demo`. An earlier mutation check (8 deliberately injected defects: threshold off-by-one, dedupe disabled, idempotency disabled, weakened invariant, invariant failures no longer blocking,
-human approving a BLOCK, production host allowed, multi-field twin accepted) was caught by the suite; it was **not repeated** after the UI work.
+**Run and passing (local, 2026-12-23):**
+TypeScript typecheck · 318 Vitest tests, 21 opt-in live tests skipped (without PostgreSQL; CI adds the real-PostgreSQL suite) ·
+27 Playwright tests in Chrome against a production server · production `next build` · `npm audit`: 0 vulnerabilities ·
+`npm run demo` in CI · [10 of 10 planted defects caught](docs/TEST_PLAN.md#regressions-the-tests-catch).
 
 **Not run — please do this before relying on it:**
 - **The real PayPal Sandbox.** There were no credentials and no network path to PayPal (the Sandbox host was unreachable from the build environment). The live adapter has only been exercised against a fake transport that encodes my reading of PayPal's REST contract. Expect to debug the first live run, especially the card `confirm-payment-source` step. Follow [`docs/LIVE_VALIDATION.md`](docs/LIVE_VALIDATION.md).
 - **The real OpenAI path.** No API key. Schema → guard → fallback logic is tested with synthetic model output; the structured-output call itself has never executed against the service. Run `EVAL_LIVE=1 npm run test:evals`.
-- **Render.** `render.yaml` was validated as YAML and its plan ids checked against Render's Blueprint docs, but nothing was deployed.
+- **Render.** A live URL is listed below, but its health check has not been verified: on 2026-12-23 it did not respond within 150 s.
 - **Human accessibility review.** axe-core catches only part of the problems. Screen-reader use, forced-colors mode, 200–400 % zoom, text-spacing overrides and real touch devices were not tested (see `docs/DESIGN_TOKENS.md`). This is not a WCAG conformance claim.
 - **Hosted Fields** (the PCI-recommended card path) is documented but **not implemented**.
 

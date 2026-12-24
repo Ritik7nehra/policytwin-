@@ -13,6 +13,7 @@
     "test:integration": "vitest run tests/integration",
     "test:evals": "vitest run tests/evals",
     "test:e2e": "playwright test",
+    "test:regressions": "node scripts/regression-check.mjs",
     "demo": "tsx scripts/demo.ts",
     "db:schema": "tsx scripts/gen-schema.ts"
   },
@@ -51,6 +52,6 @@
     "vitest": "^5.1.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^22.12.0 || >=24.0.0"
   }
 }

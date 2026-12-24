@@ -102,6 +102,8 @@ test.describe('command palette, help and keyboard', () => {
 
     await runGuidedDemo(page);
     await page.getByTestId('tab-matrix').click();
+    // The tab lives in the URL and updates asynchronously: wait for it, or the arrow key starts from the old tab.
+    await expect(page.getByTestId('tab-matrix')).toHaveAttribute('aria-selected', 'true');
     await page.getByTestId('tab-matrix').focus();
     await page.keyboard.press('ArrowRight');
     await expect(page.getByTestId('tab-inspector')).toHaveAttribute('aria-selected', 'true');

@@ -35,6 +35,12 @@ describe('sanitizeFinancialEvidence', () => {
     expect(out.purchase_units[0].payments.captures[0]).toMatchObject({ id: 'CAP-1', status: 'COMPLETED' });
   });
 
+  it('drops the whole payer and card sub-trees, including fields it has never heard of', () => {
+    // A field-by-field deny list would let a new PayPal field through; the sub-tree rule must not.
+    const out = sanitizeFinancialEvidence({ id: 'ORD-2', payer: { account_id: 'ACC-9', tax_residency: 'DE' }, card: { fingerprint: 'fp_123' } });
+    expect(out).toEqual({ id: 'ORD-2' });
+  });
+
   it('scrubs a Luhn-valid card number and e-mail address hidden inside a free-text string, and bearer tokens', () => {
     const s = scrubString(`declined card ${PAN.slice(0, 4)} ${PAN.slice(4, 8)} ${PAN.slice(8, 12)} ${PAN.slice(12)} for jane@example.com using Bearer abcdefghijklmnop12345`);
     expect(s).not.toMatch(/4111/);

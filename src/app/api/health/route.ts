@@ -6,13 +6,21 @@ import { breakerStatus } from '@/lib/resilience';
 import { queueStats } from '@/lib/jobs/queue';
 import { authConfig } from '@/lib/security/session';
 import { errorResponse } from '@/lib/http';
+import { log } from '@/lib/security/log';
 
 export const dynamic = 'force-dynamic';
 
 /** Unauthenticated liveness/readiness. Exposes modes, circuit-breaker state and queue depth — never secrets or data. */
 export async function GET() {
   try {
-    const ctx = await getContext();
+    let ctx;
+    try {
+      ctx = await getContext();
+    } catch (e) {
+      // Database unreachable, old schema, or a refused PayPal URL. The cause goes to the log, never to the caller.
+      log('error', 'startup failed', { error: e instanceof Error ? e.message : String(e) });
+      return NextResponse.json({ ok: false, status: 'unavailable', checks: { startup: 'failed' } }, { status: 503 });
+    }
     let database: 'ok' | 'error' = 'ok';
     try {
       await ctx.store.ping();
